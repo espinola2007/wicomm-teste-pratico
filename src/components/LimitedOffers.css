@@ -1,0 +1,89 @@
+
+.limited-offers {
+  background-color: #efefef;
+  color: var(--color-gray-dark);
+}
+
+.offers-content {
+  min-height: 87px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 12px;
+}
+
+.offers-description h2 {
+  font-size: 30px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.offers-description p {
+  font-size: 16px;
+  line-height: 1.31;
+}
+
+.countdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.countdown-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.countdown-value {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.31;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 7px;
+  font-weight: 400;
+}
+
+.countdown-unit:not(:last-child)::after {
+  content: ':';
+  position: absolute;
+  right: -20px;
+  top: 5px;
+  font-size: 24px;
+}
+
+@media (max-width: 600px) {
+  .offers-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .offers-description h2 {
+    font-size: 24px;
+  }
+
+  .offers-description p {
+    font-size: 13px;
+  }
+
+  .countdown-value {
+    font-size: 24px;
+  }
+
+  .countdown {
+    gap: 20px;
+  }
+
+  .countdown-unit:not(:last-child)::after {
+    right: -12px;
+    font-size: 18px;
+  }
+}
