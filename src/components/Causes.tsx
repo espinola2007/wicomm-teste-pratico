@@ -38,7 +38,7 @@ export default function Causes() {
                 src={cause.image}
                 alt={cause.title}
                 width={130}
-                height={130}
+                height={143}
                 loading="lazy"
               />
 

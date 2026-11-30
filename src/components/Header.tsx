@@ -76,9 +76,11 @@ export default function Header({
         <div className="header-main">
           <a href="./" className="header-logo">
             <img
-              src="/images/logo-amakha.png"
-              alt="Amakha Paris"
-            />
+            src="/images/logo-amakha.png"
+            alt="Amakha Paris"
+            width={108}
+            height={54}
+          />
           </a>
 
           <form
@@ -88,6 +90,8 @@ export default function Header({
           >
             <input
               type="search"
+              id="product-search"
+              name="search"
               placeholder="Qual produto você procura?"
               aria-label="Pesquisar produtos"
             />

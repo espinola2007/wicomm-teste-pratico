@@ -20,13 +20,13 @@ const helpLinks = [
 ]
 
 const paymentImages = [
-  'formas-pagamento1.png',
-  'formas-pagamento2.png',
-  'formas-pagamento3.png',
-  'formas-pagamento4.png',
-  'formas-pagamento5.png',
-  'formas-pagamento6.png',
-  'formas-pagamento7.png',
+  { image: 'formas-pagamento1.png', width: 34, height: 24 },
+  { image: 'formas-pagamento2.png', width: 18, height: 15 },
+  { image: 'formas-pagamento3.png', width: 26, height: 8 },
+  { image: 'formas-pagamento4.png', width: 23, height: 14 },
+  { image: 'formas-pagamento5.png', width: 26, height: 10 },
+  { image: 'formas-pagamento6.png', width: 26, height: 9 },
+  { image: 'formas-pagamento7.png', width: 23, height: 14 },
 ]
 
 export default function Footer() {
@@ -40,6 +40,8 @@ export default function Footer() {
               className="footer-logo"
               src="/images/logo-rodape.png"
               alt="Amakha Paris"
+              width={115}
+              height={74}
             />
 
             <div className="footer-social">
@@ -139,29 +141,37 @@ export default function Footer() {
             <h3>FORMAS DE PAGAMENTO:</h3>
 
             <div className="payment-images">
-              {paymentImages.map((image, index) => (
-                <img
-                  key={image}
-                  src={`/images/${image}`}
-                  alt={`Forma de pagamento ${index + 1}`}
-                  loading="lazy"
-                />
-              ))}
+  
+        {paymentImages.map((payment, index) => (
+          <img
+              key={payment.image}
+              src={`/images/${payment.image}`}
+              alt={`Forma de pagamento ${index + 1}`}
+              width={payment.width}
+              height={payment.height}
+              loading="lazy"
+            />
+        ))}
+
             </div>
           </div>
 
           <div className="footer-partners">
-            <img
-              src="/images/logo-wicomm.png"
-              alt="Wicomm"
-              loading="lazy"
-            />
+       <img
+          src="/images/logo-wicomm.png"
+          alt="Wicomm"
+          width={72}
+          height={15}
+          loading="lazy"
+        />
 
             <img
               src="/images/logo-vtex.png"
               alt="VTEX"
+              width={22}
+              height={19}
               loading="lazy"
-            />
+        />
           </div>
         </div>
 
