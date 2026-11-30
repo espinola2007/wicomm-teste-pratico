@@ -11,6 +11,8 @@ import InstitutionalBanners from './components/InstitutionalBanners'
 import Blog from './components/Blog'
 import Causes from './components/Causes'
 import SocialCarousel from './components/SocialCarousel'
+import Newsletter from './components/Newsletter'
+import Footer from './components/Footer'
 import { products } from './data/products'
 import type { Product } from './data/products'
 import './App.css'
@@ -96,9 +98,11 @@ function App() {
         <Blog />
         <Causes />
         <SocialCarousel />
+        <Newsletter />
 
         <span hidden>{cartCount}</span>
       </main>
+      <Footer />
     </>
   )
 }
