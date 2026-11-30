@@ -7,7 +7,7 @@
   margin-bottom: 24px;
 }
 
-/* Estrutura do carrossel */
+
 
 .carousel-wrapper {
   position: relative;
@@ -27,10 +27,9 @@
 }
 
 .product-carousel .product-card {
+  flex-shrink: 0;
   scroll-snap-align: start;
 }
-
-/* Setas de navegação */
 
 .carousel-arrow {
   position: absolute;
@@ -99,8 +98,6 @@
   }
 }
 
-
-/* Indicadores de navegação */
 
 .carousel-dots {
   display: flex;
