@@ -1,0 +1,26 @@
+
+.care-section {
+  padding-block: 16px;
+}
+
+.care-section .section-title {
+  margin-bottom: 16px;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.care-grid img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .care-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

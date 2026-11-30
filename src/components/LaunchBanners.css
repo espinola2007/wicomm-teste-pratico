@@ -1,0 +1,39 @@
+
+.launch-section {
+  padding-block: 16px;
+}
+
+.launch-section .section-title {
+  margin-bottom: 16px;
+}
+
+.launch-grid {
+  display: grid;
+  grid-template-columns: 556fr 597fr;
+  gap: 15px;
+}
+
+.launch-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.launch-main-banner {
+  grid-row: span 2;
+}
+
+@media (max-width: 600px) {
+  .launch-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .launch-main-banner {
+    grid-row: auto;
+  }
+
+  .launch-grid img {
+    height: auto;
+  }
+}
