@@ -1,5 +1,5 @@
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ProductCard from './ProductCard'
 import type { Product } from '../data/products'
 import './ProductCarousel.css'
@@ -21,7 +21,28 @@ export default function ProductCarousel({
 }: ProductCarouselProps) {
   const carouselRef = useRef<HTMLDivElement>(null)
   const [activeDot, setActiveDot] = useState(0)
+  const [canScroll, setCanScroll] = useState(false)
 
+useEffect(() => {
+  const carousel = carouselRef.current
+
+  if (!carousel) return
+
+  function updateScroll() {
+    if (!carousel) return
+
+    setCanScroll(
+      carousel.scrollWidth > carousel.clientWidth
+    )
+  }
+
+  const observer = new ResizeObserver(updateScroll)
+
+  observer.observe(carousel)
+  updateScroll()
+
+  return () => observer.disconnect()
+}, [products])
   function scrollCarousel(direction: 'left' | 'right') {
     const carousel = carouselRef.current
 
@@ -80,6 +101,7 @@ export default function ProductCarousel({
           className="carousel-arrow carousel-arrow-left"
           aria-label="Produtos anteriores"
           onClick={() => scrollCarousel('left')}
+          disabled={!canScroll}
         >
           <svg
             viewBox="0 0 24 24"
@@ -116,6 +138,7 @@ export default function ProductCarousel({
           className="carousel-arrow carousel-arrow-right"
           aria-label="Próximos produtos"
           onClick={() => scrollCarousel('right')}
+          disabled={!canScroll}
         >
           <svg
             viewBox="0 0 24 24"
@@ -140,6 +163,7 @@ export default function ProductCarousel({
             aria-label={`Ir para posição ${index + 1}`}
             aria-pressed={activeDot === index}
             onClick={() => goToPosition(index)}
+            disabled={!canScroll}
           />
         ))}
       </div>
