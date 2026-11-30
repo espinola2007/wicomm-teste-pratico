@@ -166,3 +166,26 @@
   font-weight: 400;
   line-height: 1.31;
 }
+
+/* Interações visuais dos cards */
+
+.product-card {
+  transition: box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.product-card:focus-within {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-buy {
+    transition: none;
+  }
+}
