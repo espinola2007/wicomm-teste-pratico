@@ -7,6 +7,10 @@ import Benefits from './components/Benefits'
 import ProductCarousel from './components/ProductCarousel'
 import LaunchBanners from './components/LaunchBanners'
 import CareBanners from './components/CareBanners'
+import InstitutionalBanners from './components/InstitutionalBanners'
+import Blog from './components/Blog'
+import Causes from './components/Causes'
+import SocialCarousel from './components/SocialCarousel'
 import { products } from './data/products'
 import type { Product } from './data/products'
 import './App.css'
@@ -87,6 +91,11 @@ function App() {
           onToggleFavorite={toggleFavorite}
           onAddToCart={addToCart}
         />
+
+        <InstitutionalBanners />
+        <Blog />
+        <Causes />
+        <SocialCarousel />
 
         <span hidden>{cartCount}</span>
       </main>
