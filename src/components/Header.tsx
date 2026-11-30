@@ -10,7 +10,16 @@ const categories = [
   'REVENDA',
 ]
 
-export default function Header() {
+interface HeaderProps {
+  cartCount: number
+  onOpenCart: () => void
+}
+
+export default function Header({
+  cartCount,
+  onOpenCart,
+}: HeaderProps) {
+
   return (
     <header className="site-header">
       <div className="announcement-bar">
@@ -82,13 +91,15 @@ export default function Header() {
             className="header-icon cart-button"
             type="button"
             aria-label="Abrir carrinho"
+            onClick={onOpenCart}
           >
+
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <rect x="4" y="7" width="16" height="14" rx="2" />
               <path d="M8 9V6a4 4 0 0 1 8 0v3" />
             </svg>
 
-            <span className="cart-count">0</span>
+            <span className="cart-count">{cartCount}</span>
           </button>
         </div>
 

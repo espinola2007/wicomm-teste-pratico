@@ -13,6 +13,7 @@ import Causes from './components/Causes'
 import SocialCarousel from './components/SocialCarousel'
 import Newsletter from './components/Newsletter'
 import Footer from './components/Footer'
+import MiniCart from './components/MiniCart'
 import { products } from './data/products'
 import type { Product } from './data/products'
 import './App.css'
@@ -25,6 +26,7 @@ interface CartItem {
 function App() {
   const [favorites, setFavorites] = useState<number[]>([])
   const [cart, setCart] = useState<CartItem[]>([])
+  const [isCartOpen, setIsCartOpen] = useState(false)
 
   function toggleFavorite(id: number) {
     setFavorites((previous) =>
@@ -52,6 +54,34 @@ function App() {
     })
   }
 
+
+function increaseQuantity(id: number) {
+  setCart((previous) =>
+    previous.map((item) =>
+      item.product.id === id
+        ? { ...item, quantity: item.quantity + 1 }
+        : item
+    )
+  )
+}
+
+function decreaseQuantity(id: number) {
+  setCart((previous) =>
+    previous.map((item) =>
+      item.product.id === id
+        ? { ...item, quantity: Math.max(1, item.quantity - 1) }
+        : item
+    )
+  )
+}
+
+function removeFromCart(id: number) {
+  setCart((previous) =>
+    previous.filter((item) => item.product.id !== id)
+  )
+}
+
+
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
     0
@@ -59,7 +89,10 @@ function App() {
 
   return (
     <>
-      <Header />
+      <Header
+        cartCount={cartCount}
+        onOpenCart={() => setIsCartOpen(true)}
+      />
 
       <main>
         <HeroBanner />
@@ -102,9 +135,21 @@ function App() {
 
         <span hidden>{cartCount}</span>
       </main>
-      <Footer />
+        <Footer />
+
+
+      <MiniCart
+      isOpen={isCartOpen}
+      items={cart}
+      onClose={() => setIsCartOpen(false)}
+      onIncrease={increaseQuantity}
+      onDecrease={decreaseQuantity}
+      onRemove={removeFromCart}
+      />
+
+
     </>
-  )
+   )
 }
 
 export default App
