@@ -1,4 +1,4 @@
-
+import { useState } from 'react'
 import './Header.css'
 
 const categories = [
@@ -10,6 +10,35 @@ const categories = [
   'REVENDA',
 ]
 
+
+const categoryOptions: Record<string, string[]> = {
+  PERFUMARIA: [
+    'Perfumes femininos',
+    'Perfumes masculinos',
+  ],
+  CABELOS: [
+    'Shampoos',
+    'Condicionadores',
+    'Cronograma capilar',
+  ],
+  'CORPO E BANHO': [
+    'Hidratantes',
+    'Sabonetes',
+    'Home Spa',
+  ],
+  ROSTO: [
+    'Cuidados faciais',
+  ],
+  NUTRICIONAL: [
+    'Suplementos',
+  ],
+  REVENDA: [
+    'Já sou Consultor',
+    'Quero Ser Consultor',
+    'Encontre um Consultor',
+  ],
+}
+
 interface HeaderProps {
   cartCount: number
   onOpenCart: () => void
@@ -19,6 +48,13 @@ export default function Header({
   cartCount,
   onOpenCart,
 }: HeaderProps) {
+  const [openCategory, setOpenCategory] = useState<string | null>(null)
+
+  function toggleCategory(category: string) {
+    setOpenCategory((previous) =>
+    previous === category ? null : category
+  )
+}
 
   return (
     <header className="site-header">
@@ -114,6 +150,8 @@ export default function Header({
                       ? 'category-button resale-button'
                       : 'category-button'
                   }
+                  onClick={() => toggleCategory(category)}
+                  aria-expanded={openCategory === category}
                 >
                   {category}
 
@@ -121,6 +159,15 @@ export default function Header({
                     <path d="m4 6 4 4 4-4" />
                   </svg>
                 </button>
+
+                  {openCategory === category && (
+                        <ul className="category-dropdown">
+                        {categoryOptions[category]?.map((option) => (
+                        <li key={option}>{option}</li>
+                    ))}
+              </ul>
+            )}
+
               </li>
             ))}
 
