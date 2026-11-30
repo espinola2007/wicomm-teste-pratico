@@ -6,6 +6,12 @@ Desenvolvedor Júnior da Wicomm, com o objetivo
 de reproduzir uma página de e-commerce com base
 no layout disponibilizado no Figma.
 
+## Demonstração online
+
+Acesse o projeto publicado:
+
+https://wicomm-teste-pratico.pages.dev
+
 ## Objetivo
 
 Desenvolver uma interface fiel ao design de
