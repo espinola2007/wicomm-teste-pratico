@@ -27,7 +27,7 @@ export const products: Product[] = [
   },
   {
     id: 2,
-    name: 'Perfume Feminino Athena 100ml Amakha Paris',
+    name: 'Perfume Feminino Fortune 100ml Amakha Paris',
     image: '/images/produto-02.png',
     imageAlt: 'Perfume Fortune',
     originalPrice: 320,
@@ -39,7 +39,7 @@ export const products: Product[] = [
   },
   {
     id: 3,
-    name: 'Perfume Feminino Athena 100ml Amakha Paris',
+    name: 'Perfume Feminino RB Romântico 100ml Amakha Paris',
     image: '/images/produto-03.png',
     imageAlt: 'Perfume RB Romântico',
     originalPrice: 320,
@@ -51,7 +51,7 @@ export const products: Product[] = [
   },
   {
     id: 4,
-    name: 'Perfume Feminino Athena 100ml Amakha Paris',
+    name: 'Perfume Feminino DB Romântica 100ml Amakha Paris',
     image: '/images/produto-04.png',
     imageAlt: 'Perfume DB Romântica',
     originalPrice: 320,
@@ -63,7 +63,7 @@ export const products: Product[] = [
   },
   {
     id: 5,
-    name: 'Perfume Feminino Athena 100ml Amakha Paris',
+    name: 'Perfume Feminino Chic Womman 100ml Amakha Paris',
     image: '/images/produto-05.png',
     imageAlt: 'Perfume Chic Woman',
     originalPrice: 320,
